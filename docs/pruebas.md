@@ -24,4 +24,8 @@
 	+ Los enemigos se mueran bastante bien, dando el feedback convirtiendose en color blanco por 0.1 segundo si reciben el daño
 	+ No veo ningun lags y bugs excepto que la sombra de enemigos se desaparece y no pueden evitar los obstaculos
 	+ pero eso se puede mejorar aplicando pathfinding, que voy a hacer en 0.3
-	
+
+- Ejecucion 08/12/2026:
+	+ Cambiar colisiones de habitaciones y puertas
+	+ Un Area2D en room.tscn, para comprobar si hay enemigos o no.
+	+ Las puertas se abren o se cierran dependiendo al contador de enemigos
