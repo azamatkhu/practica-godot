@@ -11,6 +11,7 @@ class_name Main
 var current_room: Room = null
 var player_point: Node2D = null
 
+var gold: int = 0
 var score: int = 0
 var playing: bool = true
 

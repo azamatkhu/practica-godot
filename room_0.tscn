@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://pnv23e3txrpb" path="res://door.tscn" id="3_l5bpn"]
 [ext_resource type="PackedScene" uid="uid://clt4golxfkvkx" path="res://player_point.tscn" id="4_emxr8"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(640, 370)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bisa2"]
 texture = ExtResource("1_jc28f")
 12:1/0 = 0
@@ -35,9 +38,19 @@ sources/0 = SubResource("TileSetAtlasSource_bisa2")
 atlas = ExtResource("1_jc28f")
 region = Rect2(208, 0, 120, 32)
 
-[node name="Room_0" type="Node2D" unique_id=651459988]
+[node name="Room_0" type="Node2D" unique_id=651459988 node_paths=PackedStringArray("doors")]
 y_sort_enabled = true
 script = ExtResource("1_l5bpn")
+doors = [NodePath("Door")]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=713251766]
+z_index = 2
+z_as_relative = false
+position = Vector2(10, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1480752101]
+position = Vector2(310, 175)
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=152853329]
 z_index = 1
@@ -69,3 +82,6 @@ position = Vector2(11, 173)
 z_index = 1
 position = Vector2(313, 139)
 texture = SubResource("AtlasTexture_vhk50")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

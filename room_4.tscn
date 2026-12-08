@@ -32,9 +32,13 @@ texture = ExtResource("1_btylj")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_bisa2")
 
-[node name="Room_4" type="Node2D" unique_id=651459988]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqlld"]
+size = Vector2(640, 370)
+
+[node name="Room_4" type="Node2D" unique_id=651459988 node_paths=PackedStringArray("doors")]
 y_sort_enabled = true
 script = ExtResource("1_evplp")
+doors = [NodePath("Door1")]
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=152853329]
 z_index = 1
@@ -79,3 +83,15 @@ player_point_name = "PlayerPointB"
 
 [node name="PlayerPointA" parent="." unique_id=1008462790 instance=ExtResource("5_hqlld")]
 position = Vector2(30, 170)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=608336894]
+z_index = 2
+z_as_relative = false
+position = Vector2(10, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1153661403]
+position = Vector2(310, 175)
+shape = SubResource("RectangleShape2D_hqlld")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

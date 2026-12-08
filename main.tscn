@@ -30,7 +30,7 @@ position = Vector2(-1024, 0)
 [node name="Room_0" parent="." unique_id=165625408 instance=ExtResource("2_7mycd")]
 
 [node name="Player" parent="." unique_id=1344864234 instance=ExtResource("1_ig7tw")]
-position = Vector2(330, 180)
+position = Vector2(310, 199)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2050569238]
 position = Vector2(-9, 1)
